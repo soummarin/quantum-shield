@@ -32,7 +32,7 @@ if __name__ == "__main__":
         for name, (rel, old, new) in MUTATIONS.items():
             d = Path(tmp) / "copy"
             shutil.rmtree(d, ignore_errors=True)
-            shutil.copytree(ROOT, d, ignore=shutil.ignore_patterns("__pycache__", "results", "notebooks", "*.ipynb"))
+            shutil.copytree(ROOT, d, ignore=shutil.ignore_patterns("__pycache__", "results", "notebooks", "*.ipynb", ".venv", "venv", ".git", ".pytest_cache"))
             f = d / rel
             text = f.read_text()
             if old not in text:

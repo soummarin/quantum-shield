@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -33,7 +34,10 @@ has = lambda mod: importlib.util.find_spec(mod) is not None
 
 def run(cmd, cwd=ROOT, timeout=None):
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    env = os.environ.copy()
+    bin_dir = str(Path(sys.executable).parent)
+    env["PATH"] = bin_dir + os.pathsep + env.get("PATH", "")
+    p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
     return p.returncode, p.stdout, p.stderr, round(time.time() - t0, 1)
 
 
@@ -66,7 +70,10 @@ def main():
         stages.append({"stage": "Qiskit/Aer harness", "status": "UNAVAILABLE", "detail": "qiskit and/or qiskit-aer not installed; backend remains UNVERIFIED", "seconds": 0})
 
     # 3. notebooks on a genuine kernel, 4. reproducibility
-    nb_ready = all(has(m) for m in ("nbconvert", "ipykernel", "nbformat")) and shutil.which("jupyter") is not None
+    bin_dir = str(Path(sys.executable).parent)
+    nb_ready = all(has(m) for m in ("nbconvert", "ipykernel", "nbformat")) and (
+        (Path(bin_dir) / "jupyter").exists() or shutil.which("jupyter") is not None
+    )
     if args.skip_notebooks:
         stages += [{"stage": "Jupyter notebooks", "status": "NOT RUN", "detail": "--skip-notebooks", "seconds": 0},
                    {"stage": "table reproducibility", "status": "NOT RUN", "detail": "depends on the notebook stage", "seconds": 0}]
