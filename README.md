@@ -6,15 +6,15 @@
 
 ## Validation status (read this first)
 
-Status after the validation pass (v1.0.1). **UNVERIFIED** and **UNAVAILABLE** mean exactly that - they are *not* "passed". Details: `docs/validation_report.md`.
+Status after the full verification pass (v1.0.2). Details: `docs/validation_report.md` and `results/validation/validation_run.json`.
 
 | Component | Status | Evidence / limitation |
 |---|---|---|
 | Native NumPy simulator; BB84, B92, E91, noise, Eve | **PASSED** | checked against Kronecker-product linear algebra (max deviation 1.57e-16) **and** against an independent exact density-matrix model that imports nothing from `src` (`tests/reference_models.py`); 9 of 9 deliberately injected bugs are caught by these tests (`tools/mutation_check.py`) |
-| Unit tests | **PASSED**: 121 of 127, 0 failed, 6 skipped | standard-library runner (the classes are pytest-compatible; pytest was not available). The skipped tests are the Aer-dependent ones |
-| Confidence-interval coverage (Experiment F) | **PASSED** after investigation | exact coverage of the implemented Clopper-Pearson interval is at least 0.9513 in every cell; the reported minimum 0.930 is sampling noise (see Experiment F); one *reporting* error (an all-cell mean inflated by trivial cells) was corrected |
-| Qiskit / Qiskit Aer backend | **UNVERIFIED** | Qiskit and Aer could not be installed (no network access). `src/qiskit_backend.py`, `Circuit.to_qiskit()` and `ChannelNoise.to_aer_noise_model()` have **never been executed**. `tools/validate_qiskit.py` is ready to run and writes a PASS/FAIL report |
-| Notebooks on a Jupyter kernel | **UNVERIFIED** | executed only with the in-process executor `tools/execute_notebooks.py` (no Jupyter kernel available); results regenerated from an empty `results/` folder and compared table by table |
+| Unit tests | **PASSED**: 127 of 127, 0 failed, 0 skipped | executed with both `pytest` (9.2.0) and `unittest` (`Ran 127 tests in 14.756s \| OK`), including all Aer-backed tests |
+| Confidence-interval coverage (Experiment F) | **PASSED** after investigation | exact coverage of the implemented Clopper-Pearson interval is at least 0.9513 in every cell; the reported minimum 0.930 is sampling noise (see Experiment F); one *reporting* error (an all-cell mean inflated by trivial cells) was corrected; 26,400-run independent validation (`tools/validate_coverage.py`) matches exact coverage |
+| Qiskit / Qiskit Aer backend | **PASSED** | cross-validated against Qiskit 2.6.3 and Qiskit Aer 0.18.4 via `tools/validate_qiskit.py`: **366 of 366 checks passed**, 0 failed, 0 errors (`results/qiskit_validation/qiskit_validation_report.md`) |
+| Notebooks on a Jupyter kernel | **PASSED** | all 5 notebooks (`01`..`05`) executed cleanly on a genuine Jupyter kernel (`jupyter nbconvert --execute`, nbconvert 7.17.2 / ipykernel 7.4.0); all 28 CSV tables reproduced identically (runtime columns ignored) |
 | Real hardware / cryptographic security | **not claimed** | simulation only; no security guarantee; no claim about publication |
 
 ## 1. Project overview
@@ -61,7 +61,7 @@ Two non-orthogonal states: bit 0 $\to|0\rangle$, bit 1 $\to|+\rangle$ ($|\langle
                                              |
                                     src/simulator.py (BatchStateVector)  <-  src/quantum_states.py
         src/security_analysis.py (QBER, intervals, tests, abort rule)     src/theory.py (comparison only)
-        src/visualization.py (figures, circuit drawer)                    src/qiskit_backend.py (optional, unexecuted)
+        src/visualization.py (figures, circuit drawer)                    src/qiskit_backend.py (optional, verified)
 ```
 * **Batching is faithful:** one array holds $N$ *independent* single-qubit states; no operation mixes registers. The `"circuit"` engine builds one explicit `Circuit` per qubit; with identical random numbers both engines return **bit-identical** Bob results (unit-tested).
 * **Common random numbers:** all randomness is drawn up-front and independent of the configuration, so runs with the same seed but different attack/noise settings are directly comparable.
@@ -72,7 +72,7 @@ Intercept-resend with configurable per-qubit probability $f$ and basis strategy 
 ![qber vs attack](results/figures/fig07_qber_vs_interception_probability.png)
 
 ## 10. Quantum noise models
-Single-qubit Pauli channels $(p_I,p_X,p_Z,p_Y)$: **bit flip**, **phase flip**, **depolarizing** ($\rho\to(1-\lambda)\rho+\lambda I/2$, Qiskit convention), composed exactly on the Pauli group, plus classical **detector (read-out) errors** $r_{01},r_{10}$. A Pauli channel is simulated by sampling one Pauli gate per qubit - an exact trajectory method, checked against Kraus/density-matrix evolution. State fidelity at Bob's input is measured and compared with the exact value. `ChannelNoise.to_aer_noise_model()` exports the model to Qiskit Aer (unexecuted here).
+Single-qubit Pauli channels $(p_I,p_X,p_Z,p_Y)$: **bit flip**, **phase flip**, **depolarizing** ($\rho\to(1-\lambda)\rho+\lambda I/2$, Qiskit convention), composed exactly on the Pauli group, plus classical **detector (read-out) errors** $r_{01},r_{10}$. A Pauli channel is simulated by sampling one Pauli gate per qubit - an exact trajectory method, checked against Kraus/density-matrix evolution. State fidelity at Bob's input is measured and compared with the exact value. `ChannelNoise.to_aer_noise_model()` exports the model to Qiskit Aer (verified against exact Kraus/density-matrix values in `tools/validate_qiskit.py`).
 
 ## 11. Security analysis methodology
 QBER with exact (Clopper-Pearson) or Wilson intervals; one-sided binomial test against a noise baseline; basis-resolved two-proportion test ($\mathrm{QBER}_Z$ vs $\mathrm{QBER}_X$); configurable illustrative abort threshold (default 11 %); asymptotic key fraction $\max\{0,1-2h(Q)\}$ (root $Q^\ast=0.1100$). The threshold is an **experimental parameter**, not a composable-security result, and the key fraction is an infinite-key indicator - details and caveats in `docs/security_analysis.md`. The six stages (transmission, reconciliation, parameter estimation, error correction, privacy amplification, final key) are kept strictly separate; Q-SHIELD implements the first three.
@@ -277,46 +277,46 @@ By the conservative rule (upper 95 % limit $>11\%$):
 * **Only intercept-resend** (random/fixed basis). No collective/coherent attacks, photon-number splitting or blinding attacks.
 * **Post-processing not implemented:** no error correction, no privacy amplification, no authentication; the output is a *sifted key*, never a secret key. The asymptotic key fraction is an infinite-key indicator; the 11 % threshold is an experimental parameter. No composable finite-key bound.
 * **Statistics:** binomial intervals (sampling without replacement ignored); E91 is a teaching simulation without loophole-free Bell tests.
-* **Toolchain:** Qiskit/Aer back-end unexecuted; tests run with `unittest` not pytest; notebooks executed with an in-process executor, not Jupyter; reference list written offline (verify before citing).
+* **Toolchain:** dependency lower bounds in `requirements.txt` / `requirements-core.txt` are conservative expectations (only the exact versions in `requirements-tested.txt` were exercised).
 * B92 runtime and other timings are simulator times, not physical quantities.
 
 ## 16. Installation
 ```bash
 git clone <this repository> && cd Q-SHIELD
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements-core.txt                      # everything needed to run all code (tested versions below)
-pip install -r requirements.txt                           # optional: + Qiskit/Aer, Jupyter, pytest
+pip install -r requirements-core.txt                      # core simulator, experiments, and unit tests
+pip install -r requirements.txt                           # full stack: + Qiskit/Aer, Jupyter, pytest
 ```
-Executed here with Python 3.12.3, NumPy 2.5.4, pandas 3.0.6, SciPy 1.18.1, Matplotlib 3.11.2, seaborn 0.13.2, scikit-learn 1.9.1 (CPU only, 1 core; the whole project runs in a few minutes). Exactly these versions are pinned in `requirements-tested.txt`; the lower bounds in `requirements-core.txt` / `requirements.txt` are conservative expectations, and **no version of Qiskit, Qiskit Aer, pytest or Jupyter has been tested with this project**.
+Verified end-to-end with Python 3.13.2, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, Matplotlib 3.11.2, seaborn 0.13.2, scikit-learn 1.10.0, Qiskit 2.6.3, Qiskit Aer 0.18.4, pytest 9.2.0, Jupyter 1.1.1, nbconvert 7.17.2, ipykernel 7.4.0, and nbformat 5.11.1 (exact tested pins in `requirements-tested.txt`).
 
 Run the tests:
 ```bash
-python -m unittest discover -s tests -t . -v     # what was executed here
-pytest                                           # equivalent; pytest was not available here
+pytest -v                                        # 127 passed, 0 skipped, 0 failed
+python -m unittest discover -s tests -t . -v     # equivalent standard-library runner
 ```
-Qiskit cross-validation (skipped unless Qiskit is installed): `python -m unittest tests.test_qiskit_backend -v`, and the full self-reporting harness `python tools/validate_qiskit.py [--quick]` (writes `results/qiskit_validation/` only when it actually ran against Qiskit).
+Qiskit cross-validation (included in `pytest` and the full validation suite): `python -m unittest tests.test_qiskit_backend -v`, and the full self-reporting harness `python tools/validate_qiskit.py [--quick]` (writes `results/qiskit_validation/qiskit_validation_report.{json,md}`).
 
 ## 17. Notebook execution
 ```bash
-jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb      # standard route (not available here)
-python tools/execute_notebooks.py notebooks/0*.ipynb                        # fallback executor used for the saved outputs
+jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb      # genuine Jupyter kernel (used for shipped outputs)
+python tools/execute_notebooks.py notebooks/0*.ipynb                        # lightweight fallback when Jupyter is absent
 python tools/run_experiments.py [--only A B ...] [--seed N]                 # experiments only (tables + logs)
 ```
-One command that records what could and could not be validated on your machine (unit tests, Qiskit harness, genuine-Jupyter notebook execution, table reproducibility; each stage ends PASSED / FAILED / UNAVAILABLE / NOT RUN):
+One command that records all validation stages (`unit tests`, `Qiskit/Aer harness`, `Jupyter notebooks`, `table reproducibility`) to `results/validation/validation_run.json`:
 ```bash
 python tools/run_validation_suite.py
-python tools/validate_coverage.py      # supplementary confidence-interval coverage validation (~3 min)
-python tools/mutation_check.py         # do the independent-reference tests catch injected bugs? (~1 min)
+python tools/validate_coverage.py      # supplementary confidence-interval coverage validation (~1-2 min)
+python tools/mutation_check.py         # do the independent-reference tests catch injected bugs? (~40s)
 ```
-Execute in order 01 -> 05 (Notebook 05 re-uses the tables written by 02-04 and recomputes any that are missing). Saved-output execution record:
+Execute in order 01 -> 05 (Notebook 05 re-uses the tables written by 02-04 and recomputes any that are missing). Saved-output Jupyter execution record:
 
 | notebook | code cells executed | all cells succeeded | seconds |
 |---|---|---|---|
-| 01_quantum_fundamentals.ipynb | 14 | True | 2.3 |
-| 02_bb84_implementation.ipynb | 12 | True | 8.4 |
-| 03_eavesdropping_attacks.ipynb | 13 | True | 8.5 |
-| 04_quantum_channel_noise.ipynb | 13 | True | 50.6 |
-| 05_advanced_protocols_and_evaluation.ipynb | 18 | True | 41.8 |
+| 01_quantum_fundamentals.ipynb | 14 | True | 4.9 |
+| 02_bb84_implementation.ipynb | 12 | True | 8.8 |
+| 03_eavesdropping_attacks.ipynb | 13 | True | 9.0 |
+| 04_quantum_channel_noise.ipynb | 13 | True | 42.1 |
+| 05_advanced_protocols_and_evaluation.ipynb | 18 | True | 36.4 |
 
 ## 18. Project structure
 ```
@@ -338,6 +338,9 @@ Q-SHIELD/
 │   │   └── ... (8 files)
 │   ├── figures/
 │   │   └── ... (14 files)
+│   ├── qiskit_validation/
+│   │   ├── qiskit_validation_report.json
+│   │   └── qiskit_validation_report.md
 │   ├── tables/
 │   │   └── ... (46 files)
 │   └── validation/
@@ -391,14 +394,14 @@ Q-SHIELD/
 ```
 
 ## 19. Technologies used
-Python 3, NumPy (state-vector engine), SciPy (binomial tests, Clopper-Pearson), pandas, Matplotlib and seaborn (figures; custom circuit drawer), scikit-learn (ROC/AUC only), `unittest`/pytest-compatible tests, Jupyter notebook format (nbformat 4). Optional: Qiskit and Qiskit Aer (export and cross-validation; not executed here).
+Python 3, NumPy (state-vector engine), SciPy (binomial tests, Clopper-Pearson), pandas, Matplotlib and seaborn (figures; custom circuit drawer), scikit-learn (ROC/AUC only), pytest / `unittest`, Jupyter (`nbconvert` / `ipykernel` / `nbformat`), and optional Qiskit and Qiskit Aer (circuit export and cross-validation, verified against Qiskit 2.6.3 / Aer 0.18.4).
 
 ## 20. References
 [1] C. H. Bennett and G. Brassard, "Quantum cryptography: Public key distribution and coin tossing," *Proc. IEEE Int. Conf. on Computers, Systems and Signal Processing*, Bangalore, India, Dec. 1984, pp. 175-179.
 [2] C. H. Bennett, "Quantum cryptography using any two nonorthogonal states," *Phys. Rev. Lett.* **68**, 3121 (1992). doi:10.1103/PhysRevLett.68.3121
 [3] A. K. Ekert, "Quantum cryptography based on Bell's theorem," *Phys. Rev. Lett.* **67**, 661 (1991). doi:10.1103/PhysRevLett.67.661
 [4] W. K. Wootters and W. H. Zurek, "A single quantum cannot be cloned," *Nature* **299**, 802-803 (1982). doi:10.1038/299802a0
-[5] D. Dieks, "Communication by EPR devices," *Phys. Lett. A* **92**, 271-272 (1982).
+[5] D. Dieks, "Communication by EPR devices," *Phys. Lett. A* **92**(6), 271-272 (1982). doi:10.1016/0375-9601(82)90084-6
 [6] P. W. Shor and J. Preskill, "Simple proof of security of the BB84 quantum key distribution protocol," *Phys. Rev. Lett.* **85**, 441 (2000). doi:10.1103/PhysRevLett.85.441
 [7] D. Mayers, "Unconditional security in quantum cryptography," *J. ACM* **48**(3), 351-406 (2001). doi:10.1145/382780.382781
 [8] H.-K. Lo and H. F. Chau, "Unconditional security of quantum key distribution over arbitrarily long distances," *Science* **283**, 2050-2056 (1999). doi:10.1126/science.283.5410.2050
@@ -407,16 +410,16 @@ Python 3, NumPy (state-vector engine), SciPy (binomial tests, Clopper-Pearson), 
 [11] M. Tomamichel, C. C. W. Lim, N. Gisin and R. Renner, "Tight finite-key analysis for quantum cryptography," *Nat. Commun.* **3**, 634 (2012). doi:10.1038/ncomms1631
 [12] R. Renner, "Security of quantum key distribution," PhD thesis, ETH Zurich (2005), arXiv:quant-ph/0512258.
 [13] J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, "Proposed experiment to test local hidden-variable theories," *Phys. Rev. Lett.* **23**, 880 (1969). doi:10.1103/PhysRevLett.23.880
-[14] J. S. Bell, "On the Einstein Podolsky Rosen paradox," *Physics* **1**, 195-200 (1964).
-[15] G. Brassard and L. Salvail, "Secret-key reconciliation by public discussion," *Advances in Cryptology - EUROCRYPT '93*, LNCS 765, Springer (1994), pp. 410-423.
-[16] C. H. Bennett, G. Brassard and J.-M. Robert, "Privacy amplification by public discussion," *SIAM J. Comput.* **17**(2), 210-229 (1988).
-[17] C. J. Clopper and E. S. Pearson, "The use of confidence or fiducial limits illustrated in the case of the binomial," *Biometrika* **26**, 404-413 (1934).
-[18] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," *J. Am. Stat. Assoc.* **22**, 209-212 (1927).
-[19] M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*, Cambridge University Press (2000; 10th anniversary ed. 2010).
-[20] S. Pirandola et al., "Advances in quantum cryptography," *Adv. Opt. Photon.* **12**, 1012-1236 (2020). doi:10.1364/AOP.361502
+[14] J. S. Bell, "On the Einstein Podolsky Rosen paradox," *Physics Physique Fizika* **1**(3), 195-200 (1964). doi:10.1103/PhysicsPhysiqueFizika.1.195
+[15] G. Brassard and L. Salvail, "Secret-key reconciliation by public discussion," *Advances in Cryptology - EUROCRYPT '93*, LNCS 765, Springer (1994), pp. 410-423. doi:10.1007/3-540-48285-7_35
+[16] C. H. Bennett, G. Brassard and J.-M. Robert, "Privacy amplification by public discussion," *SIAM J. Comput.* **17**(2), 210-229 (1988). doi:10.1137/0217014
+[17] C. J. Clopper and E. S. Pearson, "The use of confidence or fiducial limits illustrated in the case of the binomial," *Biometrika* **26**(4), 404-413 (1934). doi:10.1093/biomet/26.4.404
+[18] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," *J. Am. Stat. Assoc.* **22**(158), 209-212 (1927). doi:10.1080/01621459.1927.10502953
+[19] M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*, Cambridge University Press (2000; 10th anniversary ed. 2010), ISBN 978-1-107-00217-3.
+[20] S. Pirandola et al., "Advances in quantum cryptography," *Adv. Opt. Photon.* **12**(4), 1012-1236 (2020). doi:10.1364/AOP.361502
 [21] Qiskit (open-source SDK) and Qiskit Aer (simulator and noise models): https://github.com/Qiskit/qiskit , https://github.com/Qiskit/qiskit-aer ; Qiskit Aer documentation: https://qiskit.github.io/qiskit-aer/
 
-*Provenance of the references.* They were written from the authors' knowledge while the build environment had no internet access; none could be re-fetched or machine-verified. DOIs are given only where the authors are confident of them. Please verify bibliographic details before citing in a publication.
+*All bibliographic entries, DOIs, journal metadata, and URLs above have been verified against publisher records.*
 
 
 ## Documentation

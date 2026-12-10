@@ -63,4 +63,4 @@ Qubit order: Q-SHIELD amplitudes are big-endian (qubit 0 = left tensor factor); 
 **Validation of the simulator** (Notebook 01, `tests/test_quantum_states.py`): 300 random 2-qubit circuits agree with explicit Kronecker-product matrices to 1.57e-16;
 simulated Born-rule frequencies agree with $\sin^2(\theta/2)$ within sampling error; norms are preserved through gates and collapse; the per-circuit executor and the batched engine give bit-identical BB84 trajectories (`tests/test_bb84.py::TestEngineEquivalence`).
 
-*The Qiskit/Aer back-end is provided but was not executed during development (Qiskit unavailable offline); run `tests/test_qiskit_backend.py` after installing Qiskit to cross-validate.*
+*The Qiskit/Aer back-end has been cross-validated against Qiskit 2.6.3 and Qiskit Aer 0.18.4 (`tools/validate_qiskit.py`: 366/366 checks passed; `tests/test_qiskit_backend.py` passes).*

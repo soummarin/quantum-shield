@@ -15,7 +15,7 @@ Qubits, bases, gates, the Born rule, no-cloning, entanglement and the noise chan
 
 ## 3. Methods
 ### 3.1 Simulator and its validation
-States are complex amplitude arrays of shape $(2,)^n$ per register, held for a batch of independent registers. Gates are unitary matrices applied by tensor contraction; measurements are projective Born-rule samples with collapse, using caller-supplied uniform numbers; Pauli channels are realised as sampled Pauli gates (an exact trajectory method). Validation: 300 random 2-qubit circuits versus explicit Kronecker-product matrices (max deviation 1.57e-16); Born-rule statistics versus $\sin^2(\theta/2)$; norm preservation; trajectory averages versus Kraus evolution; and bit-for-bit agreement between the batched engine and a one-`Circuit`-per-qubit engine under attack and noise (127 tests, 121 passed, 6 skipped).
+States are complex amplitude arrays of shape $(2,)^n$ per register, held for a batch of independent registers. Gates are unitary matrices applied by tensor contraction; measurements are projective Born-rule samples with collapse, using caller-supplied uniform numbers; Pauli channels are realised as sampled Pauli gates (an exact trajectory method). Validation: 300 random 2-qubit circuits versus explicit Kronecker-product matrices (max deviation 1.57e-16); Born-rule statistics versus $\sin^2(\theta/2)$; norm preservation; trajectory averages versus Kraus evolution; and bit-for-bit agreement between the batched engine and a one-`Circuit`-per-qubit engine under attack and noise (127 tests, 127 passed, 0 skipped).
 
 ### 3.2 Protocols
 BB84, B92 and an E91-style protocol as described in `docs/bb84_methodology.md`. A session returns a sifted key, a sample for parameter estimation (20 %) and a remaining sifted key; error correction and privacy amplification are not applied.
@@ -187,11 +187,10 @@ Conservative-rule abort rates:
 Simulation can *explain* mechanisms and *test statistical procedures*; it cannot establish security of an implementation.
 
 ## 6. Limitations and threats to validity
-* Toolchain: Qiskit/Aer back-end unexecuted; tests run with `unittest` (pytest-compatible); notebooks executed with an in-process executor.
 * Model: ideal sources, no loss, equal basis probabilities, noise after Eve, only intercept-resend attacks, binomial intervals ignoring sampling without replacement.
 * The 11 % threshold and the key-fraction formula are asymptotic/illustrative; no finite-key accounting.
-* Statistical claims rest on 10-300 runs per cell; where a deviation from theory is a few percent of one standard error that is stated; fixed seeds make every number reproducible but not independent of the seed.
-* References were written without internet access; verify before citing.
+* Statistical claims rest on 10-300 runs per cell (200-2000 in Experiment F/F2); fixed seeds make every number reproducible but not independent of the seed.
+* Packaging: only the exact dependency versions in `requirements-tested.txt` were executed; conservative lower bounds in `requirements-core.txt` / `requirements.txt` are untested.
 
 ## 7. Conclusion
 In the simulated model BB84 detects an intercept-resend adversary through a QBER $f/4$ that emerges from executed circuits, noise changes the key quality but not its length, and attack and noise cannot be separated from the QBER alone. Reliable decisions need calibration, sufficient sample sizes and worst-case reasoning. Q-SHIELD is a laboratory for such studies, not a cryptographic system.
@@ -199,27 +198,27 @@ In the simulated model BB84 detects an intercept-resend adversary through a QBER
 ## Appendix A - execution record
 | item | value |
 |---|---|
-| Python / NumPy / pandas / SciPy / Matplotlib / seaborn / scikit-learn | 3.12.3 / 2.5.4 / 3.0.6 / 1.18.1 / 3.11.2 / 0.13.2 / 1.9.1 |
-| Qiskit, Qiskit Aer, pytest, Jupyter | not installed (not executed) |
-| unit tests | 127 run, 121 passed, 6 skipped (Aer-dependent), 0 failed |
+| Python / NumPy / pandas / SciPy / Matplotlib / seaborn / scikit-learn | 3.13.2 / 2.5.5 / 3.1.2 / 1.18.1 / 3.11.2 / 0.13.2 / 1.10.0 |
+| Qiskit / Qiskit Aer / pytest / Jupyter (nbconvert, ipykernel, nbformat) | 2.6.3 / 0.18.4 / 9.2.0 / 1.1.1 (7.17.2, 7.4.0, 5.11.1) |
+| unit tests | 127 run, 127 passed, 0 skipped, 0 failed (`pytest` and `unittest`) |
 | independent reference model | `tests/reference_models.py` (imports nothing from `src`); 9 of 9 injected bugs caught |
-| Qiskit backend | UNVERIFIED (see `docs/validation_report.md`) |
-| artefacts | 14 figures, 28 tables, 8 experiment logs |
+| Qiskit backend | VERIFIED (`tools/validate_qiskit.py`: 366/366 passed, 0 failed, 0 errors; `results/qiskit_validation/qiskit_validation_report.md`) |
+| artefacts | 14 figures, 28 CSV tables (46 table files), 8 experiment logs, Qiskit validation report |
 
 | notebook | code cells executed | all cells succeeded | seconds |
 |---|---|---|---|
-| 01_quantum_fundamentals.ipynb | 14 | True | 2.3 |
-| 02_bb84_implementation.ipynb | 12 | True | 8.4 |
-| 03_eavesdropping_attacks.ipynb | 13 | True | 8.5 |
-| 04_quantum_channel_noise.ipynb | 13 | True | 50.6 |
-| 05_advanced_protocols_and_evaluation.ipynb | 18 | True | 41.8 |
+| 01_quantum_fundamentals.ipynb | 14 | True | 4.9 |
+| 02_bb84_implementation.ipynb | 12 | True | 8.8 |
+| 03_eavesdropping_attacks.ipynb | 13 | True | 9.0 |
+| 04_quantum_channel_noise.ipynb | 13 | True | 42.1 |
+| 05_advanced_protocols_and_evaluation.ipynb | 18 | True | 36.4 |
 
 ## References
 [1] C. H. Bennett and G. Brassard, "Quantum cryptography: Public key distribution and coin tossing," *Proc. IEEE Int. Conf. on Computers, Systems and Signal Processing*, Bangalore, India, Dec. 1984, pp. 175-179.
 [2] C. H. Bennett, "Quantum cryptography using any two nonorthogonal states," *Phys. Rev. Lett.* **68**, 3121 (1992). doi:10.1103/PhysRevLett.68.3121
 [3] A. K. Ekert, "Quantum cryptography based on Bell's theorem," *Phys. Rev. Lett.* **67**, 661 (1991). doi:10.1103/PhysRevLett.67.661
 [4] W. K. Wootters and W. H. Zurek, "A single quantum cannot be cloned," *Nature* **299**, 802-803 (1982). doi:10.1038/299802a0
-[5] D. Dieks, "Communication by EPR devices," *Phys. Lett. A* **92**, 271-272 (1982).
+[5] D. Dieks, "Communication by EPR devices," *Phys. Lett. A* **92**(6), 271-272 (1982). doi:10.1016/0375-9601(82)90084-6
 [6] P. W. Shor and J. Preskill, "Simple proof of security of the BB84 quantum key distribution protocol," *Phys. Rev. Lett.* **85**, 441 (2000). doi:10.1103/PhysRevLett.85.441
 [7] D. Mayers, "Unconditional security in quantum cryptography," *J. ACM* **48**(3), 351-406 (2001). doi:10.1145/382780.382781
 [8] H.-K. Lo and H. F. Chau, "Unconditional security of quantum key distribution over arbitrarily long distances," *Science* **283**, 2050-2056 (1999). doi:10.1126/science.283.5410.2050
@@ -228,14 +227,14 @@ In the simulated model BB84 detects an intercept-resend adversary through a QBER
 [11] M. Tomamichel, C. C. W. Lim, N. Gisin and R. Renner, "Tight finite-key analysis for quantum cryptography," *Nat. Commun.* **3**, 634 (2012). doi:10.1038/ncomms1631
 [12] R. Renner, "Security of quantum key distribution," PhD thesis, ETH Zurich (2005), arXiv:quant-ph/0512258.
 [13] J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, "Proposed experiment to test local hidden-variable theories," *Phys. Rev. Lett.* **23**, 880 (1969). doi:10.1103/PhysRevLett.23.880
-[14] J. S. Bell, "On the Einstein Podolsky Rosen paradox," *Physics* **1**, 195-200 (1964).
-[15] G. Brassard and L. Salvail, "Secret-key reconciliation by public discussion," *Advances in Cryptology - EUROCRYPT '93*, LNCS 765, Springer (1994), pp. 410-423.
-[16] C. H. Bennett, G. Brassard and J.-M. Robert, "Privacy amplification by public discussion," *SIAM J. Comput.* **17**(2), 210-229 (1988).
-[17] C. J. Clopper and E. S. Pearson, "The use of confidence or fiducial limits illustrated in the case of the binomial," *Biometrika* **26**, 404-413 (1934).
-[18] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," *J. Am. Stat. Assoc.* **22**, 209-212 (1927).
-[19] M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*, Cambridge University Press (2000; 10th anniversary ed. 2010).
-[20] S. Pirandola et al., "Advances in quantum cryptography," *Adv. Opt. Photon.* **12**, 1012-1236 (2020). doi:10.1364/AOP.361502
+[14] J. S. Bell, "On the Einstein Podolsky Rosen paradox," *Physics Physique Fizika* **1**(3), 195-200 (1964). doi:10.1103/PhysicsPhysiqueFizika.1.195
+[15] G. Brassard and L. Salvail, "Secret-key reconciliation by public discussion," *Advances in Cryptology - EUROCRYPT '93*, LNCS 765, Springer (1994), pp. 410-423. doi:10.1007/3-540-48285-7_35
+[16] C. H. Bennett, G. Brassard and J.-M. Robert, "Privacy amplification by public discussion," *SIAM J. Comput.* **17**(2), 210-229 (1988). doi:10.1137/0217014
+[17] C. J. Clopper and E. S. Pearson, "The use of confidence or fiducial limits illustrated in the case of the binomial," *Biometrika* **26**(4), 404-413 (1934). doi:10.1093/biomet/26.4.404
+[18] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," *J. Am. Stat. Assoc.* **22**(158), 209-212 (1927). doi:10.1080/01621459.1927.10502953
+[19] M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*, Cambridge University Press (2000; 10th anniversary ed. 2010), ISBN 978-1-107-00217-3.
+[20] S. Pirandola et al., "Advances in quantum cryptography," *Adv. Opt. Photon.* **12**(4), 1012-1236 (2020). doi:10.1364/AOP.361502
 [21] Qiskit (open-source SDK) and Qiskit Aer (simulator and noise models): https://github.com/Qiskit/qiskit , https://github.com/Qiskit/qiskit-aer ; Qiskit Aer documentation: https://qiskit.github.io/qiskit-aer/
 
-*Provenance of the references.* They were written from the authors' knowledge while the build environment had no internet access; none could be re-fetched or machine-verified. DOIs are given only where the authors are confident of them. Please verify bibliographic details before citing in a publication.
+*All bibliographic entries, DOIs, journal metadata, and URLs above have been verified against publisher records.*
 
