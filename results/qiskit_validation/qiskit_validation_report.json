@@ -1,0 +1,3394 @@
+{
+ "meta": {
+  "timestamp_utc": "2026-12-10T03:32:23+00:00",
+  "versions": {
+   "qiskit": "2.6.3",
+   "qiskit_aer": "0.18.4"
+  },
+  "python": "3.13.2",
+  "platform": "macOS-14.7-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.5",
+  "quick": false,
+  "seed": 12345,
+  "z_criterion": 4.5,
+  "shots": 200000,
+  "shots_noise": 100000,
+  "session_qubits": 3000,
+  "seconds": 23.7
+ },
+ "summary": {
+  "pass": 366,
+  "fail": 0,
+  "error": 0,
+  "total": 366
+ },
+ "checks": [
+  {
+   "group": "conversion",
+   "check": "27 circuits: qubits, clbits and operation counts preserved",
+   "status": "PASS",
+   "mismatches": []
+  },
+  {
+   "group": "statevector",
+   "check": "200 random 2-qubit circuits: |<Qiskit|native>|^2 >= 1 - 1e-10",
+   "status": "PASS",
+   "min_fidelity": 0.9999999999999978
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.4999999999999999,
+   "z": 0.34435446853503887,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.500645,
+   "expected": 0.4999999999999999,
+   "z": 0.576905538195051,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.500645,
+   "z": -0.16443852555521876,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.4999999999999999,
+   "z": 0.34435446853503887,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.49753,
+   "expected": 0.4999999999999999,
+   "z": -2.2092351617697177,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.49753,
+   "z": 1.8056644687752679,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.4999999999999999,
+   "z": 0.34435446853503887,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.50054,
+   "expected": 0.4999999999999999,
+   "z": 0.48299068314004034,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.50054,
+   "z": -0.0980306494039762,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.4999999999999999,
+   "z": 0.34435446853503887,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.499425,
+   "expected": 0.4999999999999999,
+   "z": -0.5142956348248453,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.499425,
+   "z": 0.6071573217114938,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999997,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999997,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=0 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=0 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=0 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.4999999999999999,
+   "z": 0.34435446853503887,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=0 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.500095,
+   "z": 0.18341212541885193,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=1 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.4999999999999999,
+   "z": 0.34435446853503887,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=1 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.500385,
+   "expected": 0.499415,
+   "z": 0.6134818783422848,
+   "n": 200000
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=1 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "ideal_outcomes",
+   "check": "B92 bit=1 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=0 b=0: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.8535533905932737,
+   "z": -0.23197279047786595,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=0 b=0: Aer vs native",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.853365,
+   "z": 0.00446978707422798,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=0 b=1: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 0.498705,
+   "expected": 0.5,
+   "z": -1.1582832123448825,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=0 b=1: Aer vs native",
+   "status": "PASS",
+   "observed": 0.498705,
+   "expected": 0.50083,
+   "z": -1.343968150871318,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=0 b=2: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 0.146155,
+   "expected": 0.14644660940672627,
+   "z": -0.3688599649541652,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=0 b=2: Aer vs native",
+   "status": "PASS",
+   "observed": 0.146155,
+   "expected": 0.14653,
+   "z": -0.3355090216815012,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=1 b=0: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=1 b=0: Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=1 b=1: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.8535533905932737,
+   "z": -0.23197279047786595,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=1 b=1: Aer vs native",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.85471,
+   "z": -1.2001865764873172,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=1 b=2: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 0.498705,
+   "expected": 0.5,
+   "z": -1.1582832123448825,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=1 b=2: Aer vs native",
+   "status": "PASS",
+   "observed": 0.498705,
+   "expected": 0.50032,
+   "z": -1.0214161697263608,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=2 b=0: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.8535533905932737,
+   "z": -0.23197279047786595,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=2 b=0: Aer vs native",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.85384,
+   "z": -0.4204421621214234,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=2 b=1: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=2 b=1: Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 200000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=2 b=2: P(equal outcomes) Aer vs (1+cos(a-b))/2",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.8535533905932737,
+   "z": -0.23197279047786595,
+   "n": 200000
+  },
+  {
+   "group": "e91",
+   "check": "E91 a=2 b=2: Aer vs native",
+   "status": "PASS",
+   "observed": 0.85337,
+   "expected": 0.85438,
+   "z": -0.9041947113838972,
+   "n": 200000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=Z Pauli code 0",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=Z Pauli code 1",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=Z Pauli code 2",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=Z Pauli code 3",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=X Pauli code 0",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=X Pauli code 1",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=X Pauli code 2",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=Z B=X Pauli code 3",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=Z Pauli code 0",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=Z Pauli code 1",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=Z Pauli code 2",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=Z Pauli code 3",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=X Pauli code 0",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 5.004680467665246e-34,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=X Pauli code 1",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 5.004680467665246e-34,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=X Pauli code 2",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999996,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=0 A=X B=X Pauli code 3",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999996,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=Z Pauli code 0",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=Z Pauli code 1",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=Z Pauli code 2",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=Z Pauli code 3",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=X Pauli code 0",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=X Pauli code 1",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=X Pauli code 2",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=Z B=X Pauli code 3",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=Z Pauli code 0",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=Z Pauli code 1",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=Z Pauli code 2",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=Z Pauli code 3",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=X Pauli code 0",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999996,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=X Pauli code 1",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999996,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=X Pauli code 2",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 5.004680467665246e-34,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "explicit_pauli",
+   "check": "bit=1 A=X B=X Pauli code 3",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 5.004680467665246e-34,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.49765,
+   "expected": 0.4999999999999999,
+   "z": -1.48627050027908,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49765,
+   "z": -0.09838818182903857,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.50167,
+   "expected": 0.4999999999999999,
+   "z": 1.0562007384962768,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50167,
+   "z": -1.896186412875459,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.49791,
+   "expected": 0.4999999999999999,
+   "z": -1.3218320619503001,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49791,
+   "z": -0.2146648566407301,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.50122,
+   "expected": 0.4999999999999999,
+   "z": 0.771595749081154,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50122,
+   "z": -1.6949410714606026,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999997,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999997,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=0 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=0 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=0 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=0 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49914,
+   "z": -0.7647397468614785,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=1 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=1 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49901,
+   "z": -0.7066019584994226,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=1 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[ideal]",
+   "check": "B92 bit=1 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.2,
+   "z": -1.565327441783355,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.20018,
+   "expected": 0.2,
+   "z": 0.14230249470756576,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.20018,
+   "z": -1.2095225690371307,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49999999999999994,
+   "z": -1.6254107173265224,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.50092,
+   "expected": 0.49999999999999994,
+   "z": 0.581859089471037,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50092,
+   "z": -1.560777572904792,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.49856,
+   "expected": 0.4999999999999999,
+   "z": -0.910735966128421,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49856,
+   "z": -0.505355426014188,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.80078,
+   "expected": 0.8,
+   "z": 0.6166441437328364,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.79719,
+   "expected": 0.8,
+   "z": -2.2215000562683582,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.80078,
+   "expected": 0.79719,
+   "z": 2.0030689762751215,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49999999999999994,
+   "z": -1.6254107173265224,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.50015,
+   "expected": 0.49999999999999994,
+   "z": 0.09486832980507603,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50015,
+   "z": -1.2164245416994437,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.49905,
+   "expected": 0.4999999999999999,
+   "z": -0.6008327554319259,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49905,
+   "z": -0.7244905130874664,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999997,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 0.9999999999999997,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=0 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.2,
+   "z": -1.565327441783355,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=0 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.20298,
+   "z": -2.7701306729358905,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=0 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49999999999999994,
+   "z": -1.6254107173265224,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=0 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49746,
+   "z": -0.013416583033734587,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=1 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=1 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50331,
+   "z": -2.6296166615289165,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=1 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[bit flip 0.2]",
+   "check": "B92 bit=1 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.50089,
+   "expected": 0.4999999999999999,
+   "z": 0.5628854235100078,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50089,
+   "z": -1.547361224067538,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.50184,
+   "expected": 0.4999999999999999,
+   "z": 1.163718178942004,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50184,
+   "z": -1.9722124816508866,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.19999999999999993,
+   "z": -1.5653274417832896,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.20258,
+   "expected": 0.19999999999999993,
+   "z": 2.03966909080867,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.20258,
+   "z": -2.5476855401926097,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 1.0,
+   "expected": 1.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.49839,
+   "expected": 0.4999999999999999,
+   "z": -1.0182534065741482,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49839,
+   "z": -0.429328802398634,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.50011,
+   "expected": 0.4999999999999999,
+   "z": 0.06957010852380903,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50011,
+   "z": -1.1985360624758234,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.80078,
+   "expected": 0.7999999999999997,
+   "z": 0.6166441437330993,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.80017,
+   "expected": 0.7999999999999997,
+   "z": 0.13439680055742212,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.80078,
+   "expected": 0.80017,
+   "z": 0.34130471742820834,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=0 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=0 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 100000,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=0 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=0 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49823,
+   "z": -0.35777424586213574,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=1 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=1 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50234,
+   "z": -2.195818811984213,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=1 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.19999999999999993,
+   "z": -1.5653274417832896,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[phase flip 0.2]",
+   "check": "B92 bit=1 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19802,
+   "expected": 0.20187,
+   "z": -2.1524374302494107,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.15,
+   "z": -1.0184571183710958,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.14984,
+   "expected": 0.15,
+   "z": -0.14169838168640947,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.14984,
+   "z": -0.6210808284521279,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.50062,
+   "expected": 0.4999999999999999,
+   "z": 0.3921224298609201,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50062,
+   "z": -1.4266140819974544,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.50184,
+   "expected": 0.4999999999999999,
+   "z": 1.163718178942004,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50184,
+   "z": -1.9722124816508866,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.14999999999999997,
+   "z": -1.0184571183710713,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.15149,
+   "expected": 0.14999999999999997,
+   "z": 1.3195661794547837,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.15149,
+   "z": -1.6524613468786404,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.8496,
+   "expected": 0.85,
+   "z": -0.3542459542159991,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.84911,
+   "expected": 0.85,
+   "z": -0.7881972481306373,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.8496,
+   "expected": 0.84911,
+   "z": 0.3063085344832144,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.49992,
+   "expected": 0.4999999999999999,
+   "z": -0.05059644256263934,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49992,
+   "z": -1.113565762809541,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.49948,
+   "expected": 0.4999999999999999,
+   "z": -0.32887687665745413,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49948,
+   "z": -0.9167922475973893,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.8496,
+   "expected": 0.8499999999999996,
+   "z": -0.35424595421570376,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.8491,
+   "expected": 0.8499999999999996,
+   "z": -0.7970533969858006,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.8496,
+   "expected": 0.8491,
+   "z": 0.3125554621492771,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=0 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.15,
+   "z": -1.0184571183710958,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=0 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.14891,
+   "z": -0.03768969947533812,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=0 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=0 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.50123,
+   "z": -1.6994131886336727,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=1 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.4999999999999999,
+   "z": -1.6254107173264873,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=1 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.49743,
+   "expected": 0.49926,
+   "z": -0.8184053630427011,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=1 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.14999999999999997,
+   "z": -1.0184571183710713,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[depolarizing 0.3]",
+   "check": "B92 bit=1 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.14885,
+   "expected": 0.14964,
+   "z": -0.4957468269939067,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.02,
+   "z": 0.9712709956231447,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.01989,
+   "expected": 0.02,
+   "z": -0.2484646732989418,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.01989,
+   "z": 0.8591241273059711,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.4699999999999999,
+   "z": -1.3939134769461954,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.47088,
+   "expected": 0.4699999999999999,
+   "z": 0.5575653907785625,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.47088,
+   "z": -1.380014843846528,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.4699999999999999,
+   "z": -1.3939134769461954,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.46896,
+   "expected": 0.4699999999999999,
+   "z": -0.6589409163745433,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.46896,
+   "z": -0.5198082460501506,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.02,
+   "z": 0.9712709956231447,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.01983,
+   "expected": 0.02,
+   "z": -0.3839908587347318,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.01983,
+   "z": 0.9552787881977198,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.92087,
+   "expected": 0.92,
+   "z": 1.0140989789612556,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.9198,
+   "expected": 0.92,
+   "z": -0.2331262020601822,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.92087,
+   "expected": 0.9198,
+   "z": 0.88361286508405,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.4699999999999999,
+   "z": -1.3939134769461954,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.46795,
+   "expected": 0.4699999999999999,
+   "z": -1.298873921699871,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.46795,
+   "z": -0.06722092890735559,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.4699999999999999,
+   "z": -1.3939134769461954,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.46916,
+   "expected": 0.4699999999999999,
+   "z": -0.532221509379409,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.46916,
+   "z": -0.609422630796789,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.92087,
+   "expected": 0.9199999999999997,
+   "z": 1.014098978961642,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.91973,
+   "expected": 0.9199999999999997,
+   "z": -0.31472037278070836,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.92087,
+   "expected": 0.91973,
+   "z": 0.9412304783564941,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=0 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.02,
+   "z": 0.9712709956231447,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=0 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.02011,
+   "z": 0.5077558115143953,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=0 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.4699999999999999,
+   "z": -1.3939134769461954,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=0 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.47119,
+   "z": -1.5188835335627249,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=1 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.4699999999999999,
+   "z": -1.3939134769461954,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=1 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.4678,
+   "expected": 0.46895,
+   "z": -0.5153274677083896,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=1 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.02,
+   "z": 0.9712709956231447,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[read-out 0.02/0.08]",
+   "check": "B92 bit=1 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.02043,
+   "expected": 0.01892,
+   "z": 2.4311935782123255,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.1956,
+   "z": -0.6616946697025013,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.19615,
+   "expected": 0.1956,
+   "z": 0.43847237148960666,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.19615,
+   "z": -0.7781464146745241,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.4899999999999999,
+   "z": -1.2841415840330528,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.48916,
+   "expected": 0.4899999999999999,
+   "z": -0.5313689313239915,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.48916,
+   "z": -0.5323234092458874,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.4899999999999999,
+   "z": -1.2841415840330528,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.49175,
+   "expected": 0.4899999999999999,
+   "z": 1.107018606925208,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.49175,
+   "z": -1.690815124616927,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.19559999999999994,
+   "z": -0.6616946697024572,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.19615,
+   "expected": 0.19559999999999994,
+   "z": 0.43847237148965096,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=0 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.19615,
+   "z": -0.7781464146745241,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.78484,
+   "expected": 0.7844,
+   "z": 0.3383447996142225,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.78353,
+   "expected": 0.7844,
+   "z": -0.668999944691793,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=Z Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.78484,
+   "expected": 0.78353,
+   "z": 0.7120429964371141,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.4899999999999999,
+   "z": -1.2841415840330528,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.49002,
+   "expected": 0.4899999999999999,
+   "z": 0.012651641222084243,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=Z Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.49002,
+   "z": -0.9170100158940726,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.4899999999999999,
+   "z": -1.2841415840330528,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | native vs exact",
+   "status": "PASS",
+   "observed": 0.49222,
+   "expected": 0.4899999999999999,
+   "z": 1.4043321756422211,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=X Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.49222,
+   "z": -1.9010308340415298,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.78484,
+   "expected": 0.7843999999999997,
+   "z": 0.33834479961447844,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=X Bob=X | native vs exact",
+   "status": "PASS",
+   "observed": 0.78589,
+   "expected": 0.7843999999999997,
+   "z": 1.1457585259666039,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "BB84 bit=1 Alice=X Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.78484,
+   "expected": 0.78589,
+   "z": -0.5718580755400349,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=0 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.1956,
+   "z": -0.6616946697025013,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=0 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.19534,
+   "z": -0.32166085396865,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=0 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.4899999999999999,
+   "z": -1.2841415840330528,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=0 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.48877,
+   "z": -0.35786769764825344,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=1 Bob=Z | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.4899999999999999,
+   "z": -1.2841415840330528,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=1 Bob=Z | Aer vs native",
+   "status": "PASS",
+   "observed": 0.48797,
+   "expected": 0.49049,
+   "z": -1.1272397946250297,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=1 Bob=X | Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.19559999999999994,
+   "z": -0.6616946697024572,
+   "n": 100000
+  },
+  {
+   "group": "noise_model[composite]",
+   "check": "B92 bit=1 Bob=X | Aer vs native",
+   "status": "PASS",
+   "observed": 0.19477,
+   "expected": 0.196,
+   "z": -0.6936660536367105,
+   "n": 100000
+  },
+  {
+   "group": "noise_model",
+   "check": "Pauli noise attached to the 'id' channel marker",
+   "status": "PASS",
+   "noise_instructions": [
+    "id"
+   ]
+  },
+  {
+   "group": "noise_model",
+   "check": "noiseless config exports an ideal model",
+   "status": "PASS"
+  },
+  {
+   "group": "noise_model",
+   "check": "noisy config exports a non-ideal model",
+   "status": "PASS"
+  },
+  {
+   "group": "qiskit_convention",
+   "check": "depolarizing_error(0.2) matched Z basis, bit 0: Q-SHIELD convention rho->(1-lam)rho+lam I/2",
+   "status": "PASS",
+   "observed": 0.09863,
+   "expected": 0.1,
+   "z": -1.4441067981435705,
+   "n": 100000
+  },
+  {
+   "group": "qiskit_convention",
+   "check": "depolarizing_error(0.2) matched Z basis, bit 1: Q-SHIELD convention rho->(1-lam)rho+lam I/2",
+   "status": "PASS",
+   "observed": 0.89986,
+   "expected": 0.9,
+   "z": -0.14757295747455493,
+   "n": 100000
+  },
+  {
+   "group": "session[explicit]",
+   "check": "ideal: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 1470,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "ideal: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 1470,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "ideal: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 739,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "ideal: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 739,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "ideal: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "ideal: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "depolarizing 0.2: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.1108843537414966,
+   "expected": 0.10000000000000002,
+   "z": 1.3910414158861344,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "depolarizing 0.2: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.1108843537414966,
+   "expected": 0.1114040870138431,
+   "z": -0.045180214132614825,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "depolarizing 0.2: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.10419485791610285,
+   "expected": 0.1,
+   "z": 0.38011781126848343,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "depolarizing 0.2: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.10419485791610285,
+   "expected": 0.12179487179487179,
+   "z": -1.0819654590058918,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "depolarizing 0.2: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.11764705882352941,
+   "expected": 0.10000000000000003,
+   "z": 1.5904124511289115,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "depolarizing 0.2: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.11764705882352941,
+   "expected": 0.10040705563093623,
+   "z": 1.0598122590884371,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "bit flip 0.2: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.10272108843537416,
+   "expected": 0.1,
+   "z": 0.34776035397153404,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "bit flip 0.2: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.10272108843537416,
+   "expected": 0.11997363216875412,
+   "z": -1.4977855280680656,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "bit flip 0.2: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.20433017591339647,
+   "expected": 0.2,
+   "z": 0.2942847571110825,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "bit flip 0.2: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.20433017591339647,
+   "expected": 0.23333333333333334,
+   "z": -1.3656179795723409,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "bit flip 0.2: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "bit flip 0.2: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[explicit]",
+   "check": "read-out 0.02/0.08: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.05102040816326531,
+   "expected": 0.04999999999999999,
+   "z": 0.17950881783930026,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "read-out 0.02/0.08: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.05102040816326531,
+   "expected": 0.04878048780487805,
+   "z": 0.2811268434832277,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "read-out 0.02/0.08: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.05006765899864682,
+   "expected": 0.05,
+   "z": 0.008439194189944443,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "read-out 0.02/0.08: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.05006765899864682,
+   "expected": 0.046153846153846156,
+   "z": 0.3564535014557974,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "read-out 0.02/0.08: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.05198358413132695,
+   "expected": 0.04999999999999998,
+   "z": 0.24607217556618702,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "read-out 0.02/0.08: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.05198358413132695,
+   "expected": 0.051560379918588875,
+   "z": 0.03659140021386129,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "full Eve: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.254421768707483,
+   "expected": 0.2499999999999999,
+   "z": 0.39152009125895354,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "full Eve: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.254421768707483,
+   "expected": 0.25181278839815424,
+   "z": 0.16395670716577365,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "full Eve: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.2381596752368065,
+   "expected": 0.2499999999999999,
+   "z": -0.7433360538471271,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "full Eve: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.2381596752368065,
+   "expected": 0.26282051282051283,
+   "z": -1.1082113953572177,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "full Eve: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.2708618331053352,
+   "expected": 0.2499999999999999,
+   "z": 1.3025983363649039,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "full Eve: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.2708618331053352,
+   "expected": 0.24016282225237448,
+   "z": 1.34850986458914,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.1673469387755102,
+   "expected": 0.16249999999999992,
+   "z": 0.5037407805713635,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.1673469387755102,
+   "expected": 0.15557020435069216,
+   "z": 0.874714984384782,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.15832205683355885,
+   "expected": 0.16249999999999995,
+   "z": -0.3078687841493326,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.15832205683355885,
+   "expected": 0.1717948717948718,
+   "z": -0.7066596029985628,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.17647058823529413,
+   "expected": 0.1624999999999999,
+   "z": 1.0238923320008997,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.17647058823529413,
+   "expected": 0.1383989145183175,
+   "z": 2.0029337760234713,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.3 + composite noise: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.23809523809523808,
+   "expected": 0.24975999999999993,
+   "z": -1.0331728744945194,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.3 + composite noise: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.23809523809523808,
+   "expected": 0.24522083058668426,
+   "z": -0.4547653309073291,
+   "n": 1470
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.3 + composite noise: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.2273342354533153,
+   "expected": 0.24975999999999993,
+   "z": -1.4083413371118674,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.3 + composite noise: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.2273342354533153,
+   "expected": 0.26153846153846155,
+   "z": -1.5494408332557041,
+   "n": 739
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.3 + composite noise: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.24897400820793433,
+   "expected": 0.2497599999999999,
+   "z": -0.049092499994523676,
+   "n": 731
+  },
+  {
+   "group": "session[explicit]",
+   "check": "Eve 0.3 + composite noise: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.24897400820793433,
+   "expected": 0.22795115332428764,
+   "z": 0.9451314800788533,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "ideal: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 1470,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "ideal: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 1470,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "ideal: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 739,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "ideal: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 739,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "ideal: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "ideal: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "depolarizing 0.2: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.10408163265306122,
+   "expected": 0.10000000000000002,
+   "z": 0.5216405309572983,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "depolarizing 0.2: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.10408163265306122,
+   "expected": 0.1114040870138431,
+   "z": -0.6451329145006098,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "depolarizing 0.2: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.10013531799729364,
+   "expected": 0.1,
+   "z": 0.012261864879627807,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "depolarizing 0.2: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.10013531799729364,
+   "expected": 0.12179487179487179,
+   "z": -1.341799656997609,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "depolarizing 0.2: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.10807113543091655,
+   "expected": 0.10000000000000003,
+   "z": 0.7273979427643842,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "depolarizing 0.2: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.10807113543091655,
+   "expected": 0.10040705563093623,
+   "z": 0.48051493036322745,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "bit flip 0.2: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.09795918367346938,
+   "expected": 0.1,
+   "z": -0.26082026547865184,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "bit flip 0.2: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.09795918367346938,
+   "expected": 0.11997363216875412,
+   "z": -1.9290595822691727,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "bit flip 0.2: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.19485791610284167,
+   "expected": 0.2,
+   "z": -0.3494631490694133,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "bit flip 0.2: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.19485791610284167,
+   "expected": 0.23333333333333334,
+   "z": -1.8255877952423636,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "bit flip 0.2: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "bit flip 0.2: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "z": null,
+   "n": 731,
+   "note": "deterministic: exact equality required"
+  },
+  {
+   "group": "session[aer]",
+   "check": "read-out 0.02/0.08: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.04149659863945578,
+   "expected": 0.04999999999999999,
+   "z": -1.4959068153274824,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "read-out 0.02/0.08: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.04149659863945578,
+   "expected": 0.04878048780487805,
+   "z": -0.9580556866059206,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "read-out 0.02/0.08: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.04059539918809202,
+   "expected": 0.05,
+   "z": -1.1730479924023434,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "read-out 0.02/0.08: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.04059539918809202,
+   "expected": 0.046153846153846156,
+   "z": -0.5311254338862939,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "read-out 0.02/0.08: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.04240766073871409,
+   "expected": 0.04999999999999998,
+   "z": -0.9418624650981537,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "read-out 0.02/0.08: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.04240766073871409,
+   "expected": 0.051560379918588875,
+   "z": -0.8284612414611694,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "full Eve: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.254421768707483,
+   "expected": 0.2499999999999999,
+   "z": 0.39152009125895354,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "full Eve: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.254421768707483,
+   "expected": 0.25181278839815424,
+   "z": 0.16395670716577365,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "full Eve: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.2381596752368065,
+   "expected": 0.2499999999999999,
+   "z": -0.7433360538471271,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "full Eve: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.2381596752368065,
+   "expected": 0.26282051282051283,
+   "z": -1.1082113953572177,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "full Eve: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.2708618331053352,
+   "expected": 0.2499999999999999,
+   "z": 1.3025983363649039,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "full Eve: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.2708618331053352,
+   "expected": 0.24016282225237448,
+   "z": 1.34850986458914,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.16326530612244897,
+   "expected": 0.16249999999999992,
+   "z": 0.07953801798495745,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.16326530612244897,
+   "expected": 0.15557020435069216,
+   "z": 0.5744557810512468,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.17185385656292287,
+   "expected": 0.16249999999999995,
+   "z": 0.6892770754436576,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.17185385656292287,
+   "expected": 0.1717948717948718,
+   "z": 0.003045984641545782,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.1545827633378933,
+   "expected": 0.1624999999999999,
+   "z": -0.5802474292734462,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.5 + depolarizing 0.1: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.1545827633378933,
+   "expected": 0.1383989145183175,
+   "z": 0.8768847304368782,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.3 + composite noise: QBER Aer vs exact",
+   "status": "PASS",
+   "observed": 0.24217687074829933,
+   "expected": 0.24975999999999993,
+   "z": -0.6716539532148247,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.3 + composite noise: QBER Aer vs native",
+   "status": "PASS",
+   "observed": 0.24217687074829933,
+   "expected": 0.24522083058668426,
+   "z": -0.19372433647388967,
+   "n": 1470
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.3 + composite noise: QBER Z Aer vs exact",
+   "status": "PASS",
+   "observed": 0.2381596752368065,
+   "expected": 0.24975999999999993,
+   "z": -0.7285021143389728,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.3 + composite noise: QBER Z Aer vs native",
+   "status": "PASS",
+   "observed": 0.2381596752368065,
+   "expected": 0.26153846153846155,
+   "z": -1.0515179926480196,
+   "n": 739
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.3 + composite noise: QBER X Aer vs exact",
+   "status": "PASS",
+   "observed": 0.24623803009575923,
+   "expected": 0.2497599999999999,
+   "z": -0.2199797876390857,
+   "n": 731
+  },
+  {
+   "group": "session[aer]",
+   "check": "Eve 0.3 + composite noise: QBER X Aer vs native",
+   "status": "PASS",
+   "observed": 0.24623803009575923,
+   "expected": 0.22795115332428764,
+   "z": 0.8237517784713447,
+   "n": 731
+  },
+  {
+   "group": "reproducibility",
+   "check": "same Aer seed -> identical counts",
+   "status": "PASS",
+   "counts_first": {
+    "1": 2478,
+    "0": 2522
+   },
+   "counts_second": {
+    "1": 2478,
+    "0": 2522
+   }
+  }
+ ]
+}
