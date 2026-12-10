@@ -4,7 +4,7 @@
 
 > **Q-SHIELD does not provide real-world cryptographic security.** It simulates idealised quantum systems on a classical computer, stops after *parameter estimation* (no error correction, no privacy amplification, no authentication) and never produces a final secret key. Do not use its output as cryptographic key material.
 
-## Validation status (read this first)
+## Validation status 
 
 Status after the full verification pass (v1.0.2). Details: `docs/validation_report.md` and `results/validation/validation_run.json`.
 
@@ -15,7 +15,6 @@ Status after the full verification pass (v1.0.2). Details: `docs/validation_repo
 | Confidence-interval coverage (Experiment F) | **PASSED** after investigation | exact coverage of the implemented Clopper-Pearson interval is at least 0.9513 in every cell; the reported minimum 0.930 is sampling noise (see Experiment F); one *reporting* error (an all-cell mean inflated by trivial cells) was corrected; 26,400-run independent validation (`tools/validate_coverage.py`) matches exact coverage |
 | Qiskit / Qiskit Aer backend | **PASSED** | cross-validated against Qiskit 2.6.3 and Qiskit Aer 0.18.4 via `tools/validate_qiskit.py`: **366 of 366 checks passed**, 0 failed, 0 errors (`results/qiskit_validation/qiskit_validation_report.md`) |
 | Notebooks on a Jupyter kernel | **PASSED** | all 5 notebooks (`01`..`05`) executed cleanly on a genuine Jupyter kernel (`jupyter nbconvert --execute`, nbconvert 7.17.2 / ipykernel 7.4.0); all 28 CSV tables reproduced identically (runtime columns ignored) |
-| Real hardware / cryptographic security | **not claimed** | simulation only; no security guarantee; no claim about publication |
 
 ## 1. Project overview
 Q-SHIELD implements three participants - **Alice** (prepares and encodes), **Bob** (measures) and **Eve** (intercepts) - and the full classical bookkeeping of BB84: random bits and bases, state preparation $H^aX^x|0\rangle$, basis reconciliation, sifted key, parameter estimation with confidence intervals and an illustrative abort decision. B92 and an E91-style protocol are built on the same engine.
