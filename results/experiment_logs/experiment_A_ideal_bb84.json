@@ -1,7 +1,7 @@
 {
   "experiment": "experiment_A_ideal_bb84",
-  "timestamp_utc": "2026-12-06T22:58:00+00:00",
-  "runtime_s": 0.662,
+  "timestamp_utc": "2026-12-10T03:32:31+00:00",
+  "runtime_s": 0.564,
   "configuration": {
     "sizes": [
       1000,
@@ -23,16 +23,16 @@
     "table_A_ideal_bb84.csv"
   ],
   "environment": {
-    "python": "3.12.3",
-    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
-    "numpy": "2.5.4",
-    "pandas": "3.0.6",
+    "python": "3.13.2",
+    "platform": "macOS-14.7-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
     "scipy": "1.18.1",
     "matplotlib": "3.11.2",
     "seaborn": "0.13.2",
-    "sklearn": "1.9.1",
-    "qiskit": "not installed",
-    "qiskit_aer": "not installed"
+    "sklearn": "1.10.0",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4"
   },
   "note": "All numbers were produced by executing the simulator; theory columns are comparison only."
 }

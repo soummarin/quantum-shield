@@ -1,7 +1,7 @@
 {
   "experiment": "experiment_F2_coverage_validation",
-  "timestamp_utc": "2026-12-06T23:01:33+00:00",
-  "runtime_s": 100.001,
+  "timestamp_utc": "2026-12-10T03:31:30+00:00",
+  "runtime_s": 68.479,
   "configuration": {
     "sizes": [
       200,
@@ -26,7 +26,7 @@
     "sample_fraction": 0.2
   },
   "headline_results": {
-    "min_exact_coverage": 0.9513318167749047,
+    "min_exact_coverage": 0.9513318167749049,
     "min_observed_coverage": 0.9433333333333334,
     "max_abs_z_vs_exact": 2.072277027673059
   },
@@ -36,16 +36,16 @@
     "table_F2_dispersion.csv"
   ],
   "environment": {
-    "python": "3.12.3",
-    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
-    "numpy": "2.5.4",
-    "pandas": "3.0.6",
+    "python": "3.13.2",
+    "platform": "macOS-14.7-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
     "scipy": "1.18.1",
     "matplotlib": "3.11.2",
     "seaborn": "0.13.2",
-    "sklearn": "1.9.1",
-    "qiskit": "not installed",
-    "qiskit_aer": "not installed"
+    "sklearn": "1.10.0",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4"
   },
   "note": "All numbers were produced by executing the simulator; theory columns are comparison only."
 }
