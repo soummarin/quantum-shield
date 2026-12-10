@@ -1,13 +1,15 @@
 """Qiskit / Aer backend tests.
 
-Most tests are SKIPPED when Qiskit and Qiskit Aer are not installed (as in the sandbox where this project was built) - a skipped
-test is *not* a passed test.  The comprehensive cross-validation lives in ``tools/validate_qiskit.py``.  The last class always runs
-and pins the honesty guarantees (the backend declares itself unverified; the harness refuses to write a report without Qiskit).
+Exercises ``Circuit.to_qiskit()``, ``ChannelNoise.to_aer_noise_model()``, and ``src/qiskit_backend.py``
+against Qiskit / Qiskit Aer when installed (skipped only if Qiskit/Aer are absent), plus honesty
+guards verifying the shipped validation report and missing-Qiskit failure behaviour.
 """
+import json
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -79,34 +81,48 @@ class TestAerAgreesWithIndependentReference(unittest.TestCase):
 class TestBackendHonesty(unittest.TestCase):
     """Always runs."""
 
-    def test_backend_declares_itself_unverified(self):
-        self.assertIn("UNVERIFIED", qb.BACKEND_STATUS)
-        self.assertIn("UNVERIFIED", qb.__doc__)
+    def test_backend_status_matches_validation_report(self):
+        rep = ROOT / "results" / "qiskit_validation" / "qiskit_validation_report.json"
+        if "VERIFIED" in qb.BACKEND_STATUS and "UNVERIFIED" not in qb.BACKEND_STATUS:
+            self.assertTrue(rep.exists(), "VERIFIED status requires a shipped validation report")
+            data = json.loads(rep.read_text(encoding="utf-8"))
+            self.assertGreater(data["summary"]["total"], 0)
+            self.assertEqual(data["summary"]["fail"], 0)
+            self.assertEqual(data["summary"]["error"], 0)
+            self.assertNotEqual(data["meta"]["versions"]["qiskit"], "not installed")
+        else:
+            self.assertIn("UNVERIFIED", qb.BACKEND_STATUS)
+            self.assertIn("UNVERIFIED", qb.__doc__)
 
     def test_availability_flags(self):
         self.assertIsInstance(qb.qiskit_available(), bool)
         self.assertEqual(set(qb.qiskit_versions()), {"qiskit", "qiskit_aer"})
 
-    @unittest.skipIf(HAVE_QISKIT, "only meaningful when Qiskit is absent")
     def test_harness_refuses_to_report_without_qiskit(self):
-        out = ROOT / "results" / "qiskit_validation"
-        before = out.exists()
-        r = subprocess.run([sys.executable, "tools/validate_qiskit.py", "--quick"], cwd=ROOT, capture_output=True, text=True)
+        rep = ROOT / "results" / "qiskit_validation" / "qiskit_validation_report.json"
+        before_bytes = rep.read_bytes() if rep.exists() else None
+        script = (
+            "import runpy, sys; "
+            "sys.modules['qiskit'] = None; sys.modules['qiskit_aer'] = None; "
+            "sys.argv = ['tools/validate_qiskit.py', '--quick']; "
+            "runpy.run_path('tools/validate_qiskit.py', run_name='__main__')"
+        )
+        r = subprocess.run([sys.executable, "-c", script], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
         self.assertIn("UNAVAILABLE", r.stderr)
-        self.assertEqual(out.exists(), before)                     # nothing was written
+        self.assertEqual(rep.read_bytes() if rep.exists() else None, before_bytes)
 
-    @unittest.skipIf(HAVE_QISKIT, "only meaningful when Qiskit is absent")
     def test_backend_calls_fail_loudly_without_qiskit(self):
-        with self.assertRaises(ImportError):
-            qb.run_on_aer(bb84_transmission_circuit(0, 0, 0), 10)
+        with mock.patch.dict(sys.modules, {"qiskit": None, "qiskit_aer": None}):
+            with self.assertRaises(ImportError):
+                qb.run_on_aer(bb84_transmission_circuit(0, 0, 0), 10)
 
     def test_no_aer_validation_report_is_shipped_unless_it_was_generated_with_qiskit(self):
         rep = ROOT / "results" / "qiskit_validation" / "qiskit_validation_report.json"
         if rep.exists():
-            import json
             versions = json.loads(rep.read_text())["meta"]["versions"]
             self.assertNotEqual(versions["qiskit"], "not installed")
+            self.assertNotEqual(versions["qiskit_aer"], "not installed")
             self.assertFalse(any("STUB" in str(v) for v in versions.values()))
 
 
