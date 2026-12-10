@@ -1,0 +1,51 @@
+{
+  "experiment": "experiment_F2_coverage_validation",
+  "timestamp_utc": "2026-12-06T23:01:33+00:00",
+  "runtime_s": 100.001,
+  "configuration": {
+    "sizes": [
+      200,
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      50000,
+      100000
+    ],
+    "runs_small": 2000,
+    "runs_large": 600,
+    "large_from": 50000,
+    "master_seed": 2026,
+    "experiment_id": 8,
+    "scenarios": [
+      "Noise only, depol. 0.10 (true QBER 0.05)",
+      "Full intercept-resend (true QBER 0.25)"
+    ],
+    "confidence": 0.95,
+    "sample_fraction": 0.2
+  },
+  "headline_results": {
+    "min_exact_coverage": 0.9513318167749047,
+    "min_observed_coverage": 0.9433333333333334,
+    "max_abs_z_vs_exact": 2.072277027673059
+  },
+  "tables": [
+    "expF2_coverage_validation_runs.csv",
+    "table_F2_coverage_validation.csv",
+    "table_F2_dispersion.csv"
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "sklearn": "1.9.1",
+    "qiskit": "not installed",
+    "qiskit_aer": "not installed"
+  },
+  "note": "All numbers were produced by executing the simulator; theory columns are comparison only."
+}

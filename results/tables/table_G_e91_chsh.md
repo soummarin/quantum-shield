@@ -1,0 +1,24 @@
+| sweep | level | S_mean | S_std | key_qber_mean | key_length_mean | S_theory | violates_bell |
+|---|---|---|---|---|---|---|---|
+| depolarizing | 0 | 2.808 | 0.03192 | 0 | 4451 | 2.828 | True |
+| depolarizing | 0.05 | 2.674 | 0.03239 | 0.0242 | 4451 | 2.687 | True |
+| depolarizing | 0.1 | 2.54 | 0.03177 | 0.04909 | 4451 | 2.546 | True |
+| depolarizing | 0.15 | 2.391 | 0.03468 | 0.07339 | 4451 | 2.404 | True |
+| depolarizing | 0.2 | 2.255 | 0.03095 | 0.09828 | 4451 | 2.263 | True |
+| depolarizing | 0.25 | 2.117 | 0.03031 | 0.1238 | 4451 | 2.121 | True |
+| depolarizing | 0.3 | 1.974 | 0.02374 | 0.1492 | 4451 | 1.98 | False |
+| depolarizing | 0.35 | 1.832 | 0.02672 | 0.1737 | 4451 | 1.838 | False |
+| depolarizing | 0.4 | 1.687 | 0.0293 | 0.1986 | 4451 | 1.697 | False |
+| depolarizing | 0.45 | 1.55 | 0.02935 | 0.2249 | 4451 | 1.556 | False |
+| depolarizing | 0.5 | 1.41 | 0.02498 | 0.2479 | 4451 | 1.414 | False |
+| intercept_resend | 0 | 2.808 | 0.03192 | 0 | 4451 | 2.828 | True |
+| intercept_resend | 0.1 | 2.669 | 0.03609 | 0.02418 | 4451 | 2.687 | True |
+| intercept_resend | 0.2 | 2.537 | 0.03323 | 0.04923 | 4451 | 2.546 | True |
+| intercept_resend | 0.3 | 2.398 | 0.02817 | 0.07532 | 4451 | 2.404 | True |
+| intercept_resend | 0.4 | 2.262 | 0.02187 | 0.1011 | 4451 | 2.263 | True |
+| intercept_resend | 0.5 | 2.126 | 0.02677 | 0.1258 | 4451 | 2.121 | True |
+| intercept_resend | 0.6 | 1.983 | 0.0253 | 0.1509 | 4451 | 1.98 | False |
+| intercept_resend | 0.7 | 1.839 | 0.02673 | 0.1762 | 4451 | 1.838 | False |
+| intercept_resend | 0.8 | 1.697 | 0.02886 | 0.2014 | 4451 | 1.697 | False |
+| intercept_resend | 0.9 | 1.563 | 0.04117 | 0.2238 | 4451 | 1.556 | False |
+| intercept_resend | 1 | 1.424 | 0.04416 | 0.2475 | 4451 | 1.414 | False |

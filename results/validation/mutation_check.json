@@ -1,0 +1,60 @@
+{
+ "n_mutations": 9,
+ "n_caught": 9,
+ "mutations": [
+  {
+   "mutation": "depolarizing Pauli weights lam/4 -> lam/3",
+   "file": "src/quantum_channel.py",
+   "caught": true,
+   "failing_tests": 5
+  },
+  {
+   "mutation": "Eve re-prepares without the Hadamard",
+   "file": "src/eavesdropping.py",
+   "caught": true,
+   "failing_tests": 4
+  },
+  {
+   "mutation": "E91 Bob angle b3 = 3pi/4 -> pi",
+   "file": "src/e91.py",
+   "caught": true,
+   "failing_tests": 2
+  },
+  {
+   "mutation": "E91 CHSH sign flipped on one term",
+   "file": "src/e91.py",
+   "caught": true,
+   "failing_tests": 2
+  },
+  {
+   "mutation": "B92 inference rule reversed (bit = basis)",
+   "file": "src/b92.py",
+   "caught": true,
+   "failing_tests": 1
+  },
+  {
+   "mutation": "Bob never applies H (always measures in Z)",
+   "file": "src/quantum_channel.py",
+   "caught": true,
+   "failing_tests": 2
+  },
+  {
+   "mutation": "read-out error direction swapped",
+   "file": "src/quantum_channel.py",
+   "caught": true,
+   "failing_tests": 1
+  },
+  {
+   "mutation": "Pauli composition uses AND instead of XOR",
+   "file": "src/quantum_channel.py",
+   "caught": true,
+   "failing_tests": 5
+  },
+  {
+   "mutation": "Alice prepares |+> instead of |-> for bit 1 in X basis (skips X gate)",
+   "file": "src/quantum_channel.py",
+   "caught": true,
+   "failing_tests": 1
+  }
+ ]
+}
