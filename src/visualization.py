@@ -24,7 +24,8 @@ THRESHOLD = 0.11
 
 def setup_style() -> None:
     sns.set_theme(style="whitegrid", context="notebook", font_scale=0.95)
-    plt.rcParams.update({"figure.dpi": 100, "savefig.dpi": 150, "axes.titleweight": "bold", "axes.titlesize": 11,
+    plt.rcParams.update({"font.sans-serif": ["DejaVu Sans", "Arial", "Liberation Sans", "Bitstream Vera Sans", "sans-serif"],
+                         "figure.dpi": 100, "savefig.dpi": 150, "axes.titleweight": "bold", "axes.titlesize": 11,
                          "legend.frameon": True, "legend.framealpha": 0.9})
 
 
@@ -177,7 +178,7 @@ def plot_basis_reconciliation(result, n: int = 24):
             m = a_bas == b_bas
             txt, fc = "", "white"
             if r == 0: txt, fc = str(a_b), "#f2f2f2"
-            elif r == 1: txt = "XZ"[0] if a_bas else "Z"; fc = colors["X" if a_bas else "Z"]
+            elif r == 1: txt = "X" if a_bas else "Z"; fc = colors["X" if a_bas else "Z"]
             elif r == 2: txt = "X" if b_bas else "Z"; fc = colors["X" if b_bas else "Z"]
             elif r == 3: txt, fc = str(b_bit), "#f2f2f2"
             elif r == 4: txt, fc = ("✓" if m else "✗"), ("#c8e6c9" if m else "#f5c6c6")
