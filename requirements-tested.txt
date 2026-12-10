@@ -1,12 +1,15 @@
-# EXACT versions with which every result, table, figure, notebook output and test in this repository was produced and executed
-# (Python 3.12.3, Linux, 1 CPU core).  Use this file to reproduce the shipped numbers.
-numpy==2.5.4
+# EXACT versions with which all tests, Qiskit/Aer cross-validation checks, Jupyter notebooks,
+# tables, figures, and validation reports were executed and verified (Python 3.13.2, macOS arm64).
+numpy==2.5.5
 scipy==1.18.1
-pandas==3.0.6
+pandas==3.1.2
 matplotlib==3.11.2
 seaborn==0.13.2
-scikit-learn==1.9.1
-# NOT in this list because they were never executed with this project (offline sandbox, no network):
-#   qiskit, qiskit-aer, pytest, jupyter / ipykernel / nbconvert / nbformat.
-# tools/validate_qiskit.py and tools/run_validation_suite.py record the versions they actually validate on your machine;
-# pin those here once the reports show PASSED.
+scikit-learn==1.10.0
+qiskit==2.6.3
+qiskit-aer==0.18.4
+pytest==9.2.0
+jupyter==1.1.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+nbformat==5.11.1

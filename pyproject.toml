@@ -1,6 +1,6 @@
 [project]
 name = "q-shield"
-version = "1.0.1"
+version = "1.0.2"
 description = "Q-SHIELD: Quantum Secure Communication & Eavesdropping Detection Framework (QKD simulation for research and teaching)"
 readme = "README.md"
 license = { text = "MIT" }
@@ -9,7 +9,7 @@ dependencies = ["numpy>=1.24", "scipy>=1.9", "pandas>=2.2", "matplotlib>=3.6", "
 
 [project.optional-dependencies]
 qiskit = ["qiskit>=1.0", "qiskit-aer>=0.14"]
-dev = ["pytest>=7.0", "jupyter>=1.0", "nbconvert>=7.0"]
+dev = ["pytest>=7.0", "jupyter>=1.0", "nbconvert>=7.0", "ipykernel>=6.0", "nbformat>=5.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
