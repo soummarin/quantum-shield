@@ -1,0 +1,10 @@
+# Minimal dependencies actually needed to run every simulation, experiment, notebook and test in this repository.
+# The executed results were produced with exactly the versions pinned in requirements-tested.txt:
+#   Python 3.12.3, numpy 2.5.4, scipy 1.18.1, pandas 3.0.6, matplotlib 3.11.2, seaborn 0.13.2, scikit-learn 1.9.1
+# Lower bounds below are conservative expectations based on the API used; only the versions above were tested.
+numpy>=1.24
+scipy>=1.9
+pandas>=2.2
+matplotlib>=3.6
+seaborn>=0.12
+scikit-learn>=1.2

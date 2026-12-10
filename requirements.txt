@@ -1,0 +1,22 @@
+# Full environment for Q-SHIELD (everything the project mentions).
+#
+# TESTED   : numpy, scipy, pandas, matplotlib, seaborn, scikit-learn - exact tested versions are in requirements-tested.txt.
+# UNTESTED : qiskit, qiskit-aer, pytest, jupyter, nbconvert, ipykernel - the lower bounds below are expectations based on the public APIs
+#            used; NO version of these packages has ever been executed with this project (offline sandbox).  Run
+#            `python tools/run_validation_suite.py` after installing them; its report states what actually passed.
+numpy>=1.24
+scipy>=1.9
+pandas>=2.2
+matplotlib>=3.6
+seaborn>=0.12
+scikit-learn>=1.2
+
+# optional quantum SDK back-end (src/qiskit_backend.py, Circuit.to_qiskit, ChannelNoise.to_aer_noise_model) - UNVERIFIED
+qiskit>=1.0
+qiskit-aer>=0.14
+
+# notebooks and tests (UNTESTED here; the saved notebook outputs came from tools/execute_notebooks.py, tests from unittest)
+jupyter>=1.0
+nbconvert>=7.0
+ipykernel>=6.0
+pytest>=7.0
