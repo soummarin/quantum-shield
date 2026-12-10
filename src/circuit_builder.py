@@ -4,9 +4,8 @@ r"""Quantum circuit intermediate representation, executor and protocol circuit b
 
 * executed by the native simulator (:func:`run_circuit`) - used everywhere in Q-SHIELD,
 * drawn (see :func:`src.visualization.draw_circuit`),
-* exported to a Qiskit ``QuantumCircuit`` (:meth:`Circuit.to_qiskit`).  The export is
-  provided for users who have Qiskit installed; it was **not executed** in the
-  environment where this project was developed (Qiskit was unavailable offline).
+* exported to a Qiskit ``QuantumCircuit`` (:meth:`Circuit.to_qiskit`), verified
+  against Qiskit 2.6.3 and Qiskit Aer 0.18.4 via ``tools/validate_qiskit.py``.
 
 Gate names: ``id`` (the identity, used as a *channel marker* so that a noise model can
 be attached to it), ``x``, ``y``, ``z``, ``h``, ``s``, ``ry`` (parameterised), ``cx``,
@@ -111,7 +110,7 @@ class Circuit:
 
     # ---- export ---------------------------------------------------------------
     def to_qiskit(self):
-        """Export to ``qiskit.QuantumCircuit`` (requires Qiskit; untested offline)."""
+        """Export to ``qiskit.QuantumCircuit`` (requires Qiskit)."""
         from qiskit import QuantumCircuit  # imported lazily: Qiskit is optional
 
         qc = QuantumCircuit(self.n_qubits, self.n_clbits, name=self.name or "qshield")

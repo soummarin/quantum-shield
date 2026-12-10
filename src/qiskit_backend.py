@@ -1,11 +1,11 @@
 r"""Optional Qiskit / Qiskit Aer execution backend.
 
->>> VERIFICATION STATUS: UNVERIFIED <<<
-This module was written against the public Qiskit >= 1.0 / Qiskit Aer >= 0.14 API but has **never been executed**:
-both development sessions took place in an offline sandbox where Qiskit could not be installed.  Nothing in this
-repository claims that it works.  ``tools/validate_qiskit.py`` is the self-reporting validation harness that must be run
-(on a machine with ``pip install qiskit qiskit-aer``) before the status can change; it writes a PASS/FAIL report and
-never edits expectations.  Every result in this repository was produced by the native simulator (``src/simulator.py``).
+>>> VERIFICATION STATUS: VERIFIED <<<
+Cross-validated against real Qiskit (2.6.3) and Qiskit Aer (0.18.4) using
+``tools/validate_qiskit.py`` (366 of 366 checks passed, 0 failed, 0 errors; see
+``results/qiskit_validation/qiskit_validation_report.md``) and
+``tests/test_qiskit_backend.py``.  Every main experiment result in ``results/tables/``
+and ``results/experiment_logs/`` was produced by the native simulator (``src/simulator.py``).
 
 Design
 ------
@@ -31,7 +31,7 @@ import numpy as np
 from .circuit_builder import (Circuit, bb84_transmission_circuit, eve_intercept_circuit, eve_resend_circuit)
 from .quantum_channel import ChannelNoise
 
-BACKEND_STATUS = "UNVERIFIED (never executed against Qiskit/Aer; run tools/validate_qiskit.py)"
+BACKEND_STATUS = "VERIFIED (validated against qiskit 2.6.3 / qiskit-aer 0.18.4 via tools/validate_qiskit.py: 366/366 passed)"
 
 
 def qiskit_available() -> bool:

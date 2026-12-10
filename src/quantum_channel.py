@@ -110,7 +110,7 @@ class ChannelNoise:
     def to_dict(self) -> dict:
         return asdict(self)
 
-    # ---- optional Qiskit Aer export (not executed offline) -------------------------
+    # ---- optional Qiskit Aer export ------------------------------------------------
     def to_aer_noise_model(self):
         """``qiskit_aer.noise.NoiseModel`` attaching the Pauli channel to the ``id`` channel
         marker and the read-out error to measurements.  Requires Qiskit Aer."""
