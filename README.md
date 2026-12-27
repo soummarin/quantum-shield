@@ -4,6 +4,12 @@
 
 > **Q-SHIELD does not provide real-world cryptographic security.** It simulates idealised quantum systems on a classical computer, stops after *parameter estimation* (no error correction, no privacy amplification, no authentication) and never produces a final secret key. Do not use its output as cryptographic key material.
 
+## Demo
+
+![BB84 simulation with no eavesdropper, a partial attack and a full attack](docs/demo/demo.gif)
+
+Three real runs of the BB84 simulator, 5,000 qubits each. Without an eavesdropper the key has no errors. When Eve intercepts half, then all of the qubits, the error rate rises to about 13 % and 25 %, above the 11 % limit, and the key is rejected. Rebuild it with `python tools/make_demo_gif.py` (needs ffmpeg).
+
 ## Validation status 
 
 Status after the full verification pass (v1.0.2). Details: `docs/validation_report.md` and `results/validation/validation_run.json`.
